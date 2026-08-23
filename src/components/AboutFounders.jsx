@@ -1,22 +1,24 @@
 import React, { useState } from 'react';
-import { 
-  Users, 
-  ShieldCheck, 
-  Clock, 
-  CheckCircle2, 
-  Sparkles, 
-  Code2, 
-  MessageSquare, 
-  Mail, 
-  Phone, 
-  Copy, 
-  Check, 
-  Layers, 
-  Zap, 
+import {
+  Users,
+  ShieldCheck,
+  Clock,
+  CheckCircle2,
+  Sparkles,
+  Code2,
+  MessageSquare,
+  Mail,
+  Phone,
+  Copy,
+  Check,
+  Layers,
+  Zap,
   Cpu,
   Award,
   Terminal
 } from 'lucide-react';
+// PLACE 4 VIDEO: Founders Engineering & Deployment Lab
+import foundersVideo from '../assets/hero-4.mp4';
 
 export default function AboutFounders() {
   const [copiedEmail, setCopiedEmail] = useState(null);
@@ -67,7 +69,7 @@ export default function AboutFounders() {
   return (
     <section id="about" className="py-20 md:py-28 bg-slate-50 border-t border-b border-slate-200 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* Top Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white border border-slate-200 text-slate-700 text-xs font-bold uppercase tracking-wider mb-3">
@@ -82,9 +84,9 @@ export default function AboutFounders() {
           </p>
         </div>
 
-        {/* Founders Cards */}
+        {/* Founders Cards Grid with Embedded Place 4 Video Card */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16 max-w-5xl mx-auto">
-          
+
           {/* Sunny Jadaun */}
           <div className="bg-white rounded-2xl p-7 sm:p-8 border border-slate-200 shadow-subtle hover:shadow-card hover:border-slate-300 transition-all flex flex-col justify-between">
             <div>
@@ -215,6 +217,52 @@ export default function AboutFounders() {
 
         </div>
 
+        {/* PLACE 4 VIDEO: Engineering Lab & Deployment Telemetry Banner */}
+        <div className="mb-16 rounded-2xl bg-slate-900 border border-slate-800 p-6 sm:p-8 text-white overflow-hidden relative">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+
+            <div className="lg:col-span-8">
+              <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-orange-500/20 text-orange-400 text-xs font-mono mb-3">
+                <Terminal className="w-3.5 h-3.5" />
+                <span>Founders Active Production Lab</span>
+              </div>
+              <h3 className="text-xl sm:text-2xl font-bold text-white mb-2">
+                Hands-On Code Quality, 3D WebGL Shaders &amp; High-Availability Infrastructure
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
+                Every project is architected, reviewed, and deployed directly by Sunny Jadaun and Krishna Gopal with zero outsourcing.
+              </p>
+              <div className="flex flex-wrap items-center gap-3 text-xs text-slate-400 font-mono">
+                <span className="text-emerald-400 font-bold">&check; 100% In-House Dev</span>
+                <span>&bull;</span>
+                <span>&check; Clean Git Commits</span>
+                <span>&bull;</span>
+                <span>&check; Real-Time WhatsApp Updates</span>
+              </div>
+            </div>
+
+            {/* Place 4 Video Container */}
+            <div className="lg:col-span-4 relative h-44 rounded-xl overflow-hidden bg-slate-950 border border-slate-700 shadow-md">
+              <video
+                src={foundersVideo}
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="auto"
+                className="w-full h-full object-cover object-center opacity-85"
+              >
+                <source src="/assets/hero-video.mp4" type="video/mp4" />
+              </video>
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent pointer-events-none" />
+              <div className="absolute bottom-2 left-2.5 text-[10px] font-mono text-orange-300 bg-slate-950/80 px-2 py-0.5 rounded border border-orange-500/20">
+                {/* &lt;Place-4-Video : Tech Lab&gt; */}
+              </div>
+            </div>
+
+          </div>
+        </div>
+
         {/* 3 Key Pillars Grid */}
         <div className="mb-16">
           <div className="text-center mb-8">
@@ -228,7 +276,7 @@ export default function AboutFounders() {
             {pillars.map((pillar, idx) => {
               const Icon = pillar.icon;
               return (
-                <div 
+                <div
                   key={idx}
                   className="bg-white rounded-2xl p-7 border border-slate-200 shadow-subtle hover:border-slate-300 transition-all flex flex-col justify-between"
                 >

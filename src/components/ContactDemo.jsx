@@ -1,22 +1,24 @@
 import React, { useState } from 'react';
-import { 
-  MessageSquare, 
-  Mail, 
-  Phone, 
-  Sparkles, 
-  ArrowRight, 
-  CheckCircle2, 
-  Copy, 
-  Check, 
-  Send, 
-  Clock, 
-  ShieldCheck, 
+import {
+  MessageSquare,
+  Mail,
+  Phone,
+  Sparkles,
+  ArrowRight,
+  CheckCircle2,
+  Copy,
+  Check,
+  Send,
+  Clock,
+  ShieldCheck,
   HelpCircle,
   Building,
   User,
   PhoneCall,
   FileText
 } from 'lucide-react';
+// PLACE 5 VIDEO: Zero-Risk Free Prototype Assistant Bot
+import contactVideo from '../assets/hero-6.mp4';
 
 export default function ContactDemo() {
   const [formData, setFormData] = useState({
@@ -45,62 +47,86 @@ export default function ContactDemo() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    
+
     // Construct pre-filled WhatsApp text
     const message = `Hi Codovix,%0A%0A*Name:* ${encodeURIComponent(formData.name)}%0A*Business Name:* ${encodeURIComponent(formData.businessName || 'N/A')}%0A*Phone/WhatsApp:* ${encodeURIComponent(formData.phone)}%0A*Project Type:* ${encodeURIComponent(formData.projectType)}%0A*Requirements:* ${encodeURIComponent(formData.requirements || 'Free Sample Demo Request')}`;
-    
+
     const waUrl = `https://wa.me/919045452420?text=${message}`;
-    
+
     // Open in new tab for direct conversion
     window.open(waUrl, '_blank', 'noopener,noreferrer');
-    
+
     setSubmitted(true);
   };
 
   return (
     <section id="contact" className="py-20 md:py-28 bg-white relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* High-Converting Zero-Cost Banner */}
+
+        {/* High-Converting Zero-Cost Banner with PLACE 5 VIDEO */}
         <div className="rounded-3xl bg-slate-900 text-white p-8 sm:p-12 mb-16 relative overflow-hidden border border-slate-800 shadow-2xl">
           {/* Subtle glow circle */}
           <div className="absolute -right-20 -top-20 w-80 h-80 bg-orange-600/20 rounded-full blur-3xl pointer-events-none" />
           <div className="absolute -left-20 -bottom-20 w-80 h-80 bg-orange-500/15 rounded-full blur-3xl pointer-events-none" />
-          
-          <div className="relative z-10 max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/20 text-orange-300 border border-orange-500/30 text-xs font-bold uppercase tracking-wider mb-4">
-              <Sparkles className="w-3.5 h-3.5 text-orange-400" />
-              100% Risk-Free Guarantee
-            </div>
-            
-            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-tight mb-4">
-              "Test Us First: Get a tailored prototype for your business at zero cost."
-            </h2>
 
-            <p className="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">
-              Don't commit blindly. Give us your requirements or vision, and our engineering team will build a functional, interactive UI prototype for your business first before you decide to hire us.
-            </p>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
 
-            <div className="flex flex-wrap items-center gap-6 text-xs sm:text-sm text-slate-300 font-medium">
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>Zero Financial Commitment</span>
+            <div className="lg:col-span-8">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/20 text-orange-300 border border-orange-500/30 text-xs font-bold uppercase tracking-wider mb-4">
+                <Sparkles className="w-3.5 h-3.5 text-orange-400" />
+                100% Risk-Free Guarantee
               </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>48-Hour Rapid Delivery</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>Direct Founder Consultation</span>
+
+              <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-tight mb-4">
+                "Test Us First: Get a tailored prototype for your business at zero cost."
+              </h2>
+
+              <p className="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">
+                Don't commit blindly. Give us your requirements or vision, and our engineering team will build a functional, interactive UI prototype for your business first before you decide to hire us.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-6 text-xs sm:text-sm text-slate-300 font-medium">
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <span>Zero Financial Commitment</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <span>48-Hour Rapid Delivery</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <span>Direct Founder Consultation</span>
+                </div>
               </div>
             </div>
+
+            {/* Place 5 Video Box: Prototype Assistant Frame */}
+            <div className="lg:col-span-4 relative rounded-2xl overflow-hidden bg-slate-950 border border-slate-700 shadow-2xl h-56 sm:h-64 flex items-center justify-center group">
+              <video
+                src={contactVideo}
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="auto"
+                className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 opacity-90"
+              >
+                <source src="/assets/hero-video.mp4" type="video/mp4" />
+              </video>
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent pointer-events-none" />
+              <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-xs font-mono">
+                {/* <span className="bg-slate-900/90 text-orange-300 px-2 py-0.5 rounded border border-orange-500/30">&lt;Place-5-Video&gt;</span> */}
+                <span className="text-emerald-400 flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Rapid Prototype</span>
+              </div>
+            </div>
+
           </div>
         </div>
 
         {/* Contact Form & Direct Action Channels */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-          
+
           {/* Left Column: Direct Contact Info & Fast Action Cards */}
           <div className="lg:col-span-5 space-y-6">
             <div>
@@ -223,7 +249,7 @@ export default function ContactDemo() {
           {/* Right Column: Interactive Demo & Contact Request Form */}
           <div className="lg:col-span-7">
             <div className="bg-white rounded-3xl p-7 sm:p-9 border border-slate-200 shadow-card">
-              
+
               <div className="mb-6 pb-4 border-b border-slate-100">
                 <div className="inline-flex items-center gap-1.5 text-xs font-bold text-orange-600 mb-1">
                   <Sparkles className="w-3.5 h-3.5" />

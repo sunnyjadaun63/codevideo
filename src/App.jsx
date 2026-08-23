@@ -1,6 +1,9 @@
-import React from 'react';
+import React, { useState } from 'react';
 import Navbar from './components/Navbar';
-import Hero from './components/Hero';
+import HeroSide from './components/HeroSide';
+import HeroVideo from './components/HeroVideo';
+import OverviewSection from './components/OverviewSection';
+import InteractiveLab from './components/InteractiveLab';
 import Services from './components/Services';
 import Portfolio from './components/Portfolio';
 import AboutFounders from './components/AboutFounders';
@@ -16,10 +19,16 @@ export default function App() {
 
       {/* Main Content Area */}
       <main>
-        {/* Hero Section */}
-        <Hero />
+        {/* SIDE-BY-SIDE HERO: Character on Right (Hero-side.mp4) + Content on Left */}
+        <HeroSide />
 
-        {/* Core Services Section */}
+        {/* 2nd Section: Enterprise Split-Screen Overview */}
+        <OverviewSection />
+
+        {/* Dedicated 3D & AI Innovation Lab Showcase */}
+        <InteractiveLab />
+
+        {/* Core Services Grid */}
         <Services />
 
         {/* Live Client Portfolio Showcase */}
